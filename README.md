@@ -21,3 +21,29 @@ Mettre à jour le même dépôt après sauvegarde. Dans Aujourd’hui, choisir I
 5. Tester avec une ligne fictive datée du jour, par exemple `2026-11-30T12:34:56|12,50 €|Test`. Dans Daily importer le fichier, sélectionner la catégorie puis valider. Supprimer la dépense de test. Pour les vrais paiements, réimporter le même journal : les lignes déjà importées sont ignorées, même après suppression d'une dépense. Les lignes identiques répétées dans un journal sont distinguées par leur occurrence ; conserver le journal dans l'ordre et ne pas le réécrire. Un achat déjà saisi manuellement doit être décoché avant import. Les catégories précédemment attribuées au même commerçant sont proposées automatiquement.
 
 Limites : déclenchement Wallet et accès local du raccourci à vérifier sur l'iPhone ; pas de lecture automatique de Fichiers en arrière-plan par la PWA. Import EUR uniquement, les autres devises restent disponibles en saisie manuelle. Les paiements refusés, remboursements et paiements en ligne ne sont pas réconciliés avec la banque. Ne pas utiliser une carte multidevise sans vérifier chaque montant.
+
+## Mise à jour 4.1 — rapprochement Apple Pay
+Les achats de même date et montant en euros sont proposés au rapprochement. Par défaut ils sont ignorés jusqu’à décision. Choisir Rapprocher conserve la dépense, sa note, sa catégorie et son événement, et ajoute le lien Apple Pay. Un achat distinct peut être ajouté explicitement. Les correspondances de date ou montant différents nécessitent une correction manuelle avant import. Un même achat manuel ne peut être rapproché deux fois.
+
+## Daily 4.2 — widget Shortcuts (English iOS)
+Keep your existing Apple Pay automation unchanged. Create a separate shortcut named Add expense:
+1. Ask for Input (Number), prompt Amount. Set Variable `Amount` to the result.
+2. List: EUR, USD, CNY. Choose from List. Set Variable `Currency` to the chosen item.
+3. If Currency is EUR: Number 1. Otherwise Ask for Input (Number), prompt `EUR for 1 unit of selected currency`. End If. Set Variable `Rate` to If Result. Rate is manual and works offline.
+4. List: Alimentation, Restaurant, Transport, Shopping, Loisirs, Santé, Logement, Autre. Choose from List. Set Variable `Category` to the chosen item. Custom categories may be added to this list manually.
+5. Ask for Input (Text), prompt Note (optional; use '-' for no note). Set Variable `Note` to the result. Dictation on the keyboard can be used, subject to iOS language/offline support.
+6. Current Date, Format Date (Custom, `yyyy-MM-dd'T'HH:mm:ss`).
+7. Text: `QUICK|[Formatted Date]|[Amount]|[Currency]|[Rate]|[Category]|[Note]` (insert magic variables, not literal brackets). Avoid line breaks in notes. Amount must contain digits and optional decimal comma/point, no currency symbol or thousands separator.
+8. Append to Text File, input Text, same local folder as wallet log, path `daily-quick.txt`, Make New Line on. Do not mix the two journals. Do not rewrite or publish them. Verify local folder access; no iCloud if strict local storage is required.
+9. Home Screen > long press > Edit > Add Widget > Shortcuts > small widget > Add Widget > long press widget > Edit Widget > Add expense.
+10. Daily > header > down-chevron button next to Settings. Pick daily-quick.txt, review and validate. Repeat with daily-wallet.txt as needed. Previously imported lines are ignored, including after deleting an expense; potential matches by exact EUR amount and date require confirmation. Import files one at a time, and review the second after validating the first. Keep both journals intact. There is no automatic access to local files from the PWA.
+
+## Daily 4.3 — rapprochement des imports
+
+L’import est accessible par le chevron vers le bas dans l’en-tête, à gauche des réglages. Les journaux Shortcuts existants restent compatibles. L’analyse couvre toutes les dates, sans limite d’ancienneté. Les identifiants déjà traités sont ignorés. Les correspondances de date identique et montant exact sont prioritaires ; une tolérance de ±1 € est activée par défaut (modifiable dans Réglages). Le rapprochement automatique exige une correspondance unique dans les deux sens. Les conflits restent en attente par défaut et peuvent être traités ultérieurement en réimportant le journal. Le montant Apple Pay prévaut sur la saisie approximative, y compris si le journal de saisie rapide est importé ensuite. La catégorie, la note et l’événement existants sont conservés. Le récapitulatif indique la variation du total historique avant validation. Les détails et l’annulation du dernier import sont accessibles dans Réglages ; l’annulation est bloquée si une dépense concernée a été modifiée depuis. La restauration d’une sauvegarde conserve les réglages et identifiants d’import, mais pas la possibilité d’annuler l’import antérieur. Aucune correspondance ne peut être garantie à partir des seuls montants et dates. Ne supprime pas les journaux et conserve une sauvegarde JSON privée avant une mise à jour.
+
+## Daily 4.3.1 — en-tête
+Le bouton d’import est désormais un chevron à gauche des réglages, sans texte visible. Aucune modification du stockage ou du rapprochement.
+
+## Daily 4.3.2 — en-tête
+Le bouton affiche de nouveau « Importer Apple Pay / raccourcis », avec un chevron de 12 px à côté des réglages. Stockage et logique inchangés.
