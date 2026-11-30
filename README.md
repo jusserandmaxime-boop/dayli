@@ -20,3 +20,8 @@ Si Python est installé : ouvre un terminal dans le dossier, exécute `python -m
 
 ## Mise à jour
 Téléverse les fichiers modifiés dans le même dépôt. Incrémente le nom CACHE dans sw.js à chaque nouvelle version (daily-v2, etc.). Garde la même adresse HTTPS et la même clé de stockage. Exporte une sauvegarde avant les mises à jour importantes.
+
+## Mise à jour 2.0
+Exporter une sauvegarde JSON avant la mise à jour. Remplacer les fichiers dans le même dépôt GitHub Pages et conserver la même URL. Ouvrir en ligne, fermer puis rouvrir l'application. La clé de stockage daily-budget-v1 reste inchangée. Les anciennes sauvegardes restent compatibles.
+
+Budgets : les plafonds semaine/mois sont indépendants de l'enveloppe glissante. Celle-ci est calculée sur la semaine ou le mois calendaire entier, même si elle est définie en cours de période. Une allocation hebdomadaire dans un mois est proratisée au nombre de jours. Le solde est réparti sur les jours restants, jour courant compris ; aucun report entre enveloppes. Les dépenses d'événements restent incluses dans les totaux généraux. Le calendrier permet de naviguer entre les mois et d'afficher les dépenses d'un jour.
