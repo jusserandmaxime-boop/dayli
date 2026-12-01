@@ -47,3 +47,9 @@ Le bouton d’import est désormais un chevron à gauche des réglages, sans tex
 
 ## Daily 4.3.2 — en-tête
 Le bouton affiche de nouveau « Importer Apple Pay / raccourcis », avec un chevron de 12 px à côté des réglages. Stockage et logique inchangés.
+
+## Version 4.3.3 — Apparence
+Réglages → Apparence : huit couleurs, sélecteur personnalisé et réinitialisation. Fond OLED conservé. La préférence est stockée séparément sur chaque appareil et ne figure pas dans la sauvegarde financière JSON.
+
+## Daily 5.0 — OLED Glass
+Nouvelle carte d'accueil, budget restant, anneau de progression, animations, icônes SVG, cartes rétractables, préférences d'accueil, mode monochrome, gestes sur les histogrammes et le calendrier, carte thermique mensuelle et projection. La projection extrapole les dépenses courantes et ajoute les échéances futures, sans extrapoler les échéances déjà payées. L'intensité du calendrier est relative au maximum du mois. La vibration dépend du navigateur et n'est généralement pas disponible sur Safari iOS. Les effets de verre sont une approximation CSS, pas les composants natifs Apple. Les clés des dépenses et des imports sont inchangées. Sauvegarder en JSON avant de remplacer les huit fichiers sur GitHub.
